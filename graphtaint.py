@@ -79,8 +79,8 @@ def mineSecretGraph( path2script, yaml_dict , secret_dict ):
             for value in tup_item:
                 hierarchy_keys = parser.keyMiner(yaml_dict, value)
                 hierarchy_keys = [x_ for x_ in hierarchy_keys if x_ != constants.YAML_SKIPPING_TEXT ] 
-                compo_hiera_keys = [ constants.DOT_SYMBOL.join(str_) for str_ in combinations( hierarchy_keys , 2 )] ## take 2 strings at a time 
-                # print(compo_hiera_keys) 
+                compo_hiera_keys = [ constants.DOT_SYMBOL.join(str_) for str_ in combinations( hierarchy_keys , 2 )] #take 2 strings at a time 
+                #print(compo_hiera_keys) 
                 for h_key in hierarchy_keys:
                     hierarchy_list.append( (h_key, k_ , v_) )
                 '''
@@ -101,7 +101,7 @@ def mineSecretGraph( path2script, yaml_dict , secret_dict ):
             if constants.VALU_FROM_KW not in hierarchy_list: 
                     within_match_head = hierarchy_list[0]
     valid_taints = getValidTaints( templ_match_list ) 
-    # print( within_match_head ) 
+    #print( within_match_head ) 
     return within_match_head, templ_match_list, valid_taints 
 
 
@@ -146,8 +146,8 @@ def mineViolationGraph(path2script, yaml_dict, taint_value, k_ ):
     hierarchy_list = [] 
     hierarchy_keys = parser.keyMiner(yaml_dict, taint_value)
     hierarchy_keys = [x_ for x_ in hierarchy_keys if x_ != constants.YAML_SKIPPING_TEXT ] 
-    compo_hiera_keys = [ constants.DOT_SYMBOL.join(str_) for str_ in combinations( hierarchy_keys , 2 )] ## take 2 strings at a time 
-    # print(compo_hiera_keys) 
+    compo_hiera_keys = [ constants.DOT_SYMBOL.join(str_) for str_ in combinations( hierarchy_keys , 2 )] #take 2 strings at a time 
+    #print(compo_hiera_keys) 
     for h_key in hierarchy_keys:
         hierarchy_list.append( (h_key, k_ , taint_value) )
     '''
@@ -206,4 +206,4 @@ def mineNetPolGraph( script_, dict_y, src_val, src_keys ):
     return lis2ret 
 
 
-# if __name__=='__main__':
+#if __name__=='__main__':

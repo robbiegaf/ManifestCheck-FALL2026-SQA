@@ -16,7 +16,7 @@ def getCountFromAnalysis(ls_):
         within_sec_cnt = 0 
         dir_name       = tup_[0]
         script_name    = tup_[1]        
-        within_secret  = tup_[2]  # a list of dicts: [unameDict, passwordDict, tokenDict]
+        within_secret  = tup_[2]  #a list of dicts: [unameDict, passwordDict, tokenDict]
         within_sec_cnt = len(within_secret[0]) + len( within_secret[1]  ) + len( within_secret[2] )
         '''
         ### format: ('data', 'password', ([], ['MTIzNAo='], [])) => (<rootKey>, <key>, <data_list>) ... need the list of the last tuple
@@ -24,8 +24,8 @@ def getCountFromAnalysis(ls_):
             within_sec_cnt = len( within_secret[-1][1] )
             # print( script_name,  within_secret, within_sec_cnt, type(within_secret) ) 
         '''
-        templa_secret  = tup_[3]       ### format: a list , we will not use this in dumping       
-        taint_secret   = tup_[4]       ###   format: a list 
+        templa_secret  = tup_[3]       #format: a list , we will not use this in dumping       
+        taint_secret   = tup_[4]       #format: a list 
         privilege_dic  = tup_[5]
         http_dict      = tup_[6]        
         secuContextDic = tup_[7]
@@ -71,17 +71,17 @@ if __name__ == '__main__':
     '''
     DO NOT DELETE ALL IN K8S_REPOS AS TAINT TRACKING RELIES ON BASH SCRIPTS, ONE OF THE STRENGTHS OF THE TOOL 
     '''
-    # ORG_DIR         = '/Users/arahman/K8S_REPOS/GITHUB_REPOS/'
-    # OUTPUT_FILE_CSV = '/Users/arahman/Documents/OneDriveWingUp/OneDrive-TennesseeTechUniversity/Research/Kubernetes/StaticTaint/data/V16_GITHUB_OUTPUT.csv'
+    #ORG_DIR         = '/Users/arahman/K8S_REPOS/GITHUB_REPOS/'
+    #OUTPUT_FILE_CSV = '/Users/arahman/Documents/OneDriveWingUp/OneDrive-TennesseeTechUniversity/Research/Kubernetes/StaticTaint/data/V16_GITHUB_OUTPUT.csv'
 
-    # ORG_DIR         = '/Users/arahman/K8S_REPOS/GITLAB_REPOS/'
-    # OUTPUT_FILE_CSV = '/Users/arahman/Documents/OneDriveWingUp/OneDrive-TennesseeTechUniversity/Research/Kubernetes/StaticTaint/data/V16_GITLAB_OUTPUT.csv'
+    #ORG_DIR         = '/Users/arahman/K8S_REPOS/GITLAB_REPOS/'
+    #OUTPUT_FILE_CSV = '/Users/arahman/Documents/OneDriveWingUp/OneDrive-TennesseeTechUniversity/Research/Kubernetes/StaticTaint/data/V16_GITLAB_OUTPUT.csv'
 
 
-    # ORG_DIR         = '/Users/arahman/K8S_REPOS/BRINTO_REPOS/'
-    # OUTPUT_FILE_CSV = '/Users/arahman/Documents/OneDriveWingUp/OneDrive-TennesseeTechUniversity/Research/Kubernetes/StaticTaint/data/V16_BRINTO_OUTPUT.csv'
+    #ORG_DIR         = '/Users/arahman/K8S_REPOS/BRINTO_REPOS/'
+    #OUTPUT_FILE_CSV = '/Users/arahman/Documents/OneDriveWingUp/OneDrive-TennesseeTechUniversity/Research/Kubernetes/StaticTaint/data/V16_BRINTO_OUTPUT.csv'
 
-    # take sarif_json from scanner
+    #take sarif_json from scanner
     typer.run(main)
 
 

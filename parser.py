@@ -8,7 +8,7 @@ import ruamel.yaml
 from ruamel.yaml.scanner import ScannerError
 import json
 #import jsonpath_rw as jp
-# import yaml
+#import yaml
 from forensic import record_call
 import constants 
 import pathlib as pl
@@ -60,7 +60,7 @@ def getKeyRecursively(  dict_, list2hold,  depth_ = 0  ) :
     gives you ALL keys in a regular/nested dictionary 
     '''
     if  isinstance(dict_, dict) :
-        # for key_, val_ in sorted(dict_.items(), key=lambda x: x[0]):    
+        #for key_, val_ in sorted(dict_.items(), key=lambda x: x[0]):    
         for key_, val_ in sorted(dict_.items(), key = lambda x: x[0] if ( isinstance(x[0], str) ) else str(x[0])  ):    
             if isinstance(val_, dict):
                 list2hold.append( (key_, depth_) )
@@ -116,7 +116,7 @@ def getValsFromKey(dict_, target, list_holder  ):
     '''    
     if ( isinstance( dict_, dict ) ):
         for key, value in dict_.items():
-            # print( key, len(key) , target, len( target ), value  )
+            #print( key, len(key) , target, len( target ), value  )
             if key == target:
                 list_holder.append( value )
             else: 
@@ -138,7 +138,7 @@ def readYAMLAsStr( path_script ):
         yaml_as_str = file_.read()
     return yaml_as_str
 
-# This function checks whether our parser throws an exception for reading the YAML file. 
+#This function checks whether our parser throws an exception for reading the YAML file. 
 def checkParseError( path_script ):
     flag = True
     with open(path_script, constants.FILE_READ_FLAG) as yml:
@@ -164,8 +164,8 @@ def loadMultiYAML( script_ ):
         yaml.default_flow_style = False      
         try:
             for d_ in yaml.load_all(yml_content) :                
-                # print('='*25)
-                # print(d_)
+                #print('='*25)
+                #print(d_)
                 dicts2ret.append( d_ )
         except ruamel.yaml.parser.ParserError as parse_error:
             print(constants.YAML_SKIPPING_TEXT)           
@@ -178,22 +178,22 @@ def loadMultiYAML( script_ ):
         #print(dicts2ret)
         no_exception = checkParseError(script_)
         if no_exception:
-            # for debugging purposes
+            #for debugging purposes
 
             path = find_json_path_keys(dicts2ret) #, key_jsonpath_mapping
-            # print(path)
+            #print(path)
             updated_path = update_json_paths(path)
-            # print(updated_path)
-            # print("-------------------HERE IS THE MAPPING---------------")
-            # for key in key_jsonpath_mapping:
-            #     print(key, "-->", key_jsonpath_mapping[key],  "-->", print(type(key_jsonpath_mapping[key])) )
-            # print("----LINE----")
-            # line = show_line_for_paths(script_, 'serviceName') #imagePullSecrets
-            # print(line)
-            # print("----JSON Validated----")
-            # print(type(dicts2ret))
-            # for d in dicts2ret:
-            #     print(type(d))
+            #print(updated_path)
+            #print("-------------------HERE IS THE MAPPING---------------")
+            #for key in key_jsonpath_mapping:
+            #print(key, "-->", key_jsonpath_mapping[key],  "-->", print(type(key_jsonpath_mapping[key])) )
+            #print("----LINE----")
+            #line = show_line_for_paths(script_, 'serviceName') #imagePullSecrets
+            #print(line)
+            #print("----JSON Validated----")
+            #print(type(dicts2ret))
+            #for d in dicts2ret:
+            #print(type(d))
                 
         #print(dicts2ret)
     return dicts2ret
@@ -202,7 +202,7 @@ def loadMultiYAML( script_ ):
 def count_initial_comment_line (filepath):
     initial_comment_line = 0
     comment_found = False
-    # calculates initial line before the comments begin in the file such as empty lines, '---'
+    #calculates initial line before the comments begin in the file such as empty lines, '---'
     with open(filepath, constants.FILE_READ_FLAG  ) as yamlfile :       
         textfile = yamlfile.read()
         for line in textfile.split('\n'):
@@ -231,13 +231,13 @@ This function returns jsonpath for each key in the yaml file and also populates 
 
 def find_json_path_keys(json_file, parent_path='', paths=None):
     #key_jsonpath_mapping = {}
-    # print(type(json_file))
+    #print(type(json_file))
 
     """The following regular expressions are used to remove elements to construct a VALID json path"""
 
-    # app.kubernetes.io/release --> "app.kubernetes.io/release"
+    #app.kubernetes.io/release --> "app.kubernetes.io/release"
     regex_key_dot = re.compile("([^\s\.]+[.][\S]+)")
-    # app.kubernetes.io/release --> "app*kubernetes*io*release"
+    #app.kubernetes.io/release --> "app*kubernetes*io*release"
     regex_special_character_removal = re.compile("[^A-Za-z0-9]+")
     #[3].metadata.name --> .metadata.name
     regex_remove_initial_index = re.compile("^/?(\[)([0-9])+(\])")
@@ -266,7 +266,7 @@ def find_json_path_keys(json_file, parent_path='', paths=None):
                         '''Exckude the path if it is already present in the key_jsonpath_mapping dictionary. '''
                         if path not in key_jsonpath_mapping[key]:
                             key_jsonpath_mapping[key].append(path)
-                        # print("DOT Keys -->",key_jsonpath_mapping[key])
+                        #print("DOT Keys -->",key_jsonpath_mapping[key])
                                     
                     paths.append(path)
                     find_json_path_keys(value, parent_path=path, paths=paths)
@@ -321,8 +321,8 @@ def show_line_for_paths(  filepath, key): #key_jsonpath_mapping is a global dict
     lines = []
     adjusted_lines = []
     print("This is the mapping for the Key",key,"--->",key_jsonpath_mapping[key]) 
-    # for k in key_jsonpath_mapping:
-    #     print("Key--->",k, "Value--->",key_jsonpath_mapping[k])
+    #for k in key_jsonpath_mapping:
+    #print("Key--->",k, "Value--->",key_jsonpath_mapping[k])
     if key_jsonpath_mapping.get(key) is not None:
         if isinstance(key_jsonpath_mapping[key], list):
             for i in key_jsonpath_mapping[key]:
@@ -367,11 +367,11 @@ def getSingleDict4MultiDocs( lis_dic ):
     key_lis  = []
     counter  = 0 
     for dic in lis_dic:
-        # print(dic)
-        # print('='*100) dic = dic[0]
-        # print("----DIC---")
-        # print(dic)
-        # print("----DIC---")
+        #print(dic)
+        #print('='*100) dic = dic[0]
+        #print("----DIC---")
+        #print(dic)
+        #print("----DIC---")
         if( isinstance(dic, list) ): 
             '''
             to tackle YAMLs that are Ansible YAMLs and not K8S YAMLS
@@ -383,17 +383,17 @@ def getSingleDict4MultiDocs( lis_dic ):
         then add a suffix to differentiate between keys for 
         multiple docs in a single YAML 
         '''
-        # print(dic) 
+        #print(dic) 
         '''
         to handle Nones 
         '''
 
         """ the algorithm doesn't check the keys with suffix for misconfigurations"""
 
-        # if (dic is not None) and isinstance(dic, dict):
-        #     keys4dic = list(dic.keys())
-        #     for k_ in keys4dic:
-        #         dict2ret[k_] = dic[k_]
+        #if (dic is not None) and isinstance(dic, dict):
+        #keys4dic = list(dic.keys())
+        #for k_ in keys4dic:
+        #dict2ret[k_] = dic[k_]
 
         if ( (dic is None) == False  ) and (isinstance(dic, dict ) ):
             keys4dic = list(dic.keys()) 
@@ -405,10 +405,10 @@ def getSingleDict4MultiDocs( lis_dic ):
                     dict2ret[k_] = dic[k_] 
             counter += 1 
             #print(dict2ret) 
-    # print("-----In Single Dict 4 multiple docs---")
-    # yaml = ruamel.yaml.YAML()
-    # yaml.dump(dict2ret, sys.stdout)
-    # print("-----")
+    #print("-----In Single Dict 4 multiple docs---")
+    #yaml = ruamel.yaml.YAML()
+    #yaml.dump(dict2ret, sys.stdout)
+    #print("-----")
         
     return dict2ret
 

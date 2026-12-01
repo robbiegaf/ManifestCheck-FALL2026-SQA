@@ -110,7 +110,7 @@ def isValidKey(keyName):
 @record_call
 def checkIfValidSecret(single_config_val):
     flag2Ret = False 
-    # print(type( single_config_val ), single_config_val  )
+    #print(type( single_config_val ), single_config_val  )
     if ( isinstance( single_config_val, str ) ):
         single_config_val = single_config_val.lower()
         config_val = single_config_val.strip() 
@@ -128,12 +128,12 @@ def scanUserName(k_ , val_lis ):
     hard_coded_unames = []
     if isinstance(k_, str):
         k_ = k_.lower()    
-    # print('INSPECTING:', k_) 
+    #print('INSPECTING:', k_) 
     if( isValidUserName( k_ )   and any(x_ in k_ for x_ in constants.SECRET_USER_LIST )  ):
-        # print( val_lis ) 
+        #print( val_lis ) 
         for val_ in val_lis:
             if (checkIfValidSecret( val_ ) ): 
-                # print(val_) 
+                #print(val_) 
                 hard_coded_unames.append( val_ )
     return hard_coded_unames
 
@@ -182,13 +182,13 @@ def scanForSecrets(yaml_d):
         value_list = [] 
         parser.getValsFromKey( yaml_d, key_ , value_list )
         unameList = scanUserName( key_, value_list  )
-        # print(unameList)
+        #print(unameList)
         passwList = scanPasswords( key_, value_list  )
         keyList   = scanKeys( key_, value_list )
-        # print(keyList)
+        #print(keyList)
         if( len(unameList) > 0  )  or ( len(passwList) > 0  ) or ( len(keyList) > 0  ) :
             dic2ret_secret[key_] =  ( unameList, passwList, keyList ) 
-    # print(dic2ret_secret)
+    #print(dic2ret_secret)
     return dic2ret_secret
 
 
@@ -199,34 +199,34 @@ def scanForOverPrivileges(script_path):
     if(checkVal): 
         dict_as_list = parser.loadMultiYAML( script_path )
         yaml_dict    = parser.getSingleDict4MultiDocs( dict_as_list )
-        # print(yaml_dict.keys())
+        #print(yaml_dict.keys())
         key_lis   = []
         parser.getKeyRecursively(yaml_dict, key_lis) 
-        # print('KEY LIST ALL-------------------------------------')
-        # print(key_lis)
+        #print('KEY LIST ALL-------------------------------------')
+        #print(key_lis)
         '''
         if you are using `parser.getKeyRecursively` to get all keys , you need to do some trnasformation to get the key names 
         as the output is a list of tuples so, `[(k1, v1), (k2, v2), (k3, v3)]`
         '''
         just_keys = [x_[0] for x_ in key_lis] 
-        # print('JUST KEYS ALL -----------------------------------------------------')
-        # print(just_keys)
-        # just_keys = list( np.unique( just_keys )  )
+        #print('JUST KEYS ALL -----------------------------------------------------')
+        #print(just_keys)
+        #just_keys = list( np.unique( just_keys )  )
         if ( constants.KIND_KEY_NAME in just_keys ):
             parser.getValsFromKey( yaml_dict, constants.KIND_KEY_NAME, kind_values )
             
         '''
         For the time being Kind:DeamonSet is not a legit sink because they do not directly provision deplyoments 
         '''
-        # print(just_keys) 
+        #print(just_keys) 
         if ( constants.PRIVI_KW in just_keys ) and ( constants.DEAMON_KW not in kind_values  ) :
             privilege_values = []
             parser.getValsFromKey( yaml_dict, constants.PRIVI_KW , privilege_values )
-            # print(privilege_values) 
+            #print(privilege_values) 
             for value_ in privilege_values:
                     if value_ == True: 
                         key_lis_holder = parser.keyMiner(yaml_dict, value_ ) 
-                        # print( key_lis_holder )
+                        #print( key_lis_holder )
                         if(constants.CONTAINER_KW in key_lis_holder) and (constants.SECU_CONT_KW in key_lis_holder) and (constants.PRIVI_KW in key_lis_holder):
                             key_count += 1
                             privi_dict_return[key_count] = value_, key_lis_holder 
@@ -255,8 +255,8 @@ def scanSingleManifest( path_to_script ):
     it can only do taint tracking for secrets and over privileges 
     '''
     checkVal = parser.checkIfValidK8SYaml( path_to_script )
-    # print(checkVal) 
-    # initializing 
+    #print(checkVal) 
+    #initializing 
     within_secret_ = []
     dict_secret    = {} 
     dict_list      = parser.loadMultiYAML( path_to_script )
@@ -279,9 +279,9 @@ def scanSingleManifest( path_to_script ):
                 unique_keys = [x_ for x_ in unique_keys if constants.KIND_KEY_NAME in x_]
                 if (len( unique_keys ) > 0 ):
                     dict_secret = scanForSecrets( yaml_dict )
-                    within_secret_.append( getItemFromSecret( dict_secret, 0 )  ) # 0 for username 
-                    within_secret_.append( getItemFromSecret( dict_secret, 1 )  ) # 1 for password 
-                    within_secret_.append( getItemFromSecret( dict_secret, 2 )  ) # 2 for tokens  
+                    within_secret_.append( getItemFromSecret( dict_secret, 0 )  ) #0 for username 
+                    within_secret_.append( getItemFromSecret( dict_secret, 1 )  ) #1 for password 
+                    within_secret_.append( getItemFromSecret( dict_secret, 2 )  ) #2 for tokens  
                 else: 
                     within_secret_.append({})
                     within_secret_.append({})
@@ -307,9 +307,9 @@ def scanSingleManifest( path_to_script ):
     '''
     taint tracking zone for secret dictionary 
     '''
-    # print(dict_secret)   
+    #print(dict_secret)   
     
-    # for each key in dict_secret we extract the key, return the line number and extracted valid taints for the secret
+    #for each key in dict_secret we extract the key, return the line number and extracted valid taints for the secret
 
     for key in dict_secret:
         line_number = parser.show_line_for_paths(path_to_script, key)
@@ -323,14 +323,14 @@ def scanSingleManifest( path_to_script ):
             run.results.append(result)
 
     _, templ_secret_, valid_taint_secr  = graphtaint.mineSecretGraph(path_to_script, yaml_dict, dict_secret) 
-    # print(within_secret_) 
-    # print(templ_secret_) 
-    # print(valid_taint_secr) 
+    #print(within_secret_) 
+    #print(templ_secret_) 
+    #print(valid_taint_secr) 
     '''
     taint tracking for over privileges 
     '''
     #valid_taint_privi  = scanForOverPrivileges( path_to_script )
-    # print(valid_taint_privi) 
+    #print(valid_taint_privi) 
 
     return within_secret_, templ_secret_, valid_taint_secr 
 
@@ -351,14 +351,14 @@ def scanForMissingSecurityContext(path_scrpt):
         as the output is a list of tuples so, `[(k1, v1), (k2, v2), (k3, v3)]`
         '''
         real_key_lis = [x_[0] for x_ in key_lis]
-        # print(real_key_lis) 
+        #print(real_key_lis) 
         if (constants.SECU_CONT_KW  not in real_key_lis)  and ( constants.CONTAINER_KW in real_key_lis ): 
             occurrences = real_key_lis.count( constants.CONTAINER_KW )
             for _ in range( occurrences ):
                 prop_value = constants.YAML_SKIPPING_TEXT
-                # if ( constants.DEPLOYMENT_KW in yaml_values ) : 
-                #     prop_value = constants.DEPLOYMENT_KW
-                #     lis.append( prop_value )
+                #if ( constants.DEPLOYMENT_KW in yaml_values ) : 
+                #prop_value = constants.DEPLOYMENT_KW
+                #lis.append( prop_value )
                 if ( constants.POD_KW in yaml_values ) :
                     pod_kw_lis = parser.keyMiner(  yaml_di, constants.POD_KW  )
                     if ( constants.KIND_KEY_NAME in pod_kw_lis ):
@@ -367,14 +367,14 @@ def scanForMissingSecurityContext(path_scrpt):
                         lis.append( prop_value )
                         dic[ cnt ] = lis
 
-                        # As absent securityContext, we assume that it should be in pod specification so line number will be the line number of the spec.
+                        #As absent securityContext, we assume that it should be in pod specification so line number will be the line number of the spec.
                         line_number = parser.show_line_for_paths(path_scrpt,constants.SPEC_KW)
                         for line in line_number:
                             result= Result(rule_id='SLIKUBE_02',rule_index=1, level='error',attachments = [] ,message=Message(text=" Absent securityContext"))
                             location = Location(physical_location=PhysicalLocation(artifact_location=ArtifactLocation(uri=path_scrpt),region = Region(start_line =line)))
                             result.locations = [location]
                             run.results.append(result)
-    # print(dic) 
+    #print(dic) 
     return dic 
 
 
@@ -386,7 +386,7 @@ def scanForDefaultNamespace(path_scrpt):
         yaml_di      = parser.getSingleDict4MultiDocs( dict_as_list )        
         nspace_vals  = []
         parser.getValsFromKey( yaml_di, constants.NAMESPACE_KW, nspace_vals )
-        # print(nspace_vals)
+        #print(nspace_vals)
         '''
         we are not going to process list of dicts 
         '''
@@ -399,7 +399,7 @@ def scanForDefaultNamespace(path_scrpt):
                     all_values = list( parser.getValuesRecursively(yaml_di)  )
                     cnt += 1 
                     
-                    # Lines for SARIF output
+                    #Lines for SARIF output
                     line_number = parser.show_line_for_paths(path_scrpt,constants.NAMESPACE_KW)
                     for line in line_number:
                         result= Result(rule_id='SLIKUBE_UNLISTED_01',rule_index= 11, level='error',attachments = [] ,message=Message(text=" Use of Default Namespace"))
@@ -424,7 +424,7 @@ def scanForDefaultNamespace(path_scrpt):
 
 
                     dic[ cnt ] = lis
-    # print(dic) 
+    #print(dic) 
     return dic 
 
 
@@ -451,7 +451,7 @@ def scanForResourceLimits(path_scrpt):
         if ( constants.POD_KW in kind_entries ):
             if ( (constants.CONTAINER_KW in key_list) and (constants.LIMITS_KW not in key_list ) and ( (constants.CPU_KW not in key_list)  or (constants.MEMORY_KW not in key_list) ) ):
                 cnt += 1
-                # the line number for SARIF output should be the line number of the container spec 
+                #the line number for SARIF output should be the line number of the container spec 
                 line_number = parser.show_line_for_paths(path_scrpt, constants.SPEC_KW)
                 for line in line_number:
                     result= Result(rule_id='SLIKUBE_01',rule_index= 0, level='error',attachments = [] ,message=Message(text="  Absent Resource Limit"))
@@ -461,13 +461,13 @@ def scanForResourceLimits(path_scrpt):
 
                 if( len(temp_ls) > 0 ):
                     all_values = list( parser.getValuesRecursively(yaml_di)  )
-                    # print(all_values)
+                    #print(all_values)
                     prop_value = constants.YAML_SKIPPING_TEXT 
                     if ( constants.POD_KW in all_values ) :
                         prop_value = constants.POD_KW 
                         lis.append( prop_value )
                 dic[ cnt ] = lis
-    # print(dic) 
+    #print(dic) 
     return dic 
 
 
@@ -487,13 +487,13 @@ def scanForRollingUpdates(path_script ):
         if ( (constants.STRATEGY_KW not in key_list ) and  (constants.ROLLING_UPDATE_KW not in key_list) and (constants.SPEC_KW in key_list)   ):
             if( len(temp_ls) > 0 ):
                 all_values = list( parser.getValuesRecursively(yaml_di)  )
-                # print(all_values)
+                #print(all_values)
                 prop_value = constants.YAML_SKIPPING_TEXT 
                 if ( constants.DEPLOYMENT_KW in all_values ) and ( constants.VAL_ROLLING_UPDATE_KW not in all_values ) : 
                     keyFromVal =  parser.keyMiner(yaml_di, constants.DEPLOYMENT_KW)
                     if( constants.KIND_KEY_NAME in keyFromVal ):
                         cnt += 1 
-                        # the line number for SARIF output should be the line number of the container spec for rolling update
+                        #the line number for SARIF output should be the line number of the container spec for rolling update
                         line_number = parser.show_line_for_paths(path_script,constants.SPEC_KW)
                         for line in line_number:
                             result= Result(rule_id='SLIKUBE_UNLISTED_02',rule_index= 12, level='error',attachments = [] ,message=Message(text=" No Use of Rolling Update"))
@@ -525,7 +525,7 @@ def scanForMissingNetworkPolicy(path_script ):
             key_list = [ x_[0] for x_ in temp_ls  ]
             #print(key_list)
             
-            # specification is present the line number of the SARIF output should be the line number of the container spec 
+            #specification is present the line number of the SARIF output should be the line number of the container spec 
             if (constants.SPEC_KW in key_list ):
                 line_number = parser.show_line_for_paths(path_script,constants.SPEC_KW)
                 for line in line_number:
@@ -533,7 +533,7 @@ def scanForMissingNetworkPolicy(path_script ):
                     location = Location(physical_location=PhysicalLocation(artifact_location=ArtifactLocation(uri=path_script),region = Region(start_line =line)))
                     result.locations = [location]
                     run.results.append(result)
-            # if specification is not present the line number of the SARIF output is be the first line number
+            #if specification is not present the line number of the SARIF output is be the first line number
             else:
                 line = 1
                 result= Result(rule_id='SLIKUBE_UNLISTED_03',rule_index= 13, level='error',attachments = [] ,message=Message(text=" No Use of Network Policy"))
@@ -546,7 +546,7 @@ def scanForMissingNetworkPolicy(path_script ):
                 for src_val in all_values:
                     lis  = graphtaint.mineNetPolGraph(path_script, yaml_di, src_val, key_list )
             dic[ cnt ] = lis
-    # print(dic) 
+    #print(dic) 
     return dic  
 
 def scanForTruePID(path_script ):
@@ -565,12 +565,12 @@ def scanForTruePID(path_script ):
         if (constants.SPEC_KW in key_list ) and ( constants.HOST_PID_KW in key_list ) :
             vals_for_pid = [] 
             parser.getValsFromKey(yaml_di, constants.HOST_PID_KW, vals_for_pid)
-            # print(vals_for_pid)
+            #print(vals_for_pid)
             vals_for_pid = [str(z_) for z_ in vals_for_pid if isinstance( z_,  bool) ]
             vals_for_pid = [z_.lower() for z_ in vals_for_pid]
             if constants.TRUE_LOWER_KW in vals_for_pid: 
                 cnt += 1
-                # For Sarif output 
+                #For Sarif output 
                 line_number = parser.show_line_for_paths(path_script,constants.HOST_PID_KW)
                 for line in line_number:
                     result= Result(rule_id='SLIKUBE_05',rule_index= 4, level='error',attachments = [] ,message=Message(text=" Activation of hostPID"))
@@ -602,7 +602,7 @@ def scanForTrueIPC(path_script ):
             vals_for_ipc = [z_.lower() for z_ in vals_for_ipc]
             if constants.TRUE_LOWER_KW in vals_for_ipc: 
                 cnt += 1
-                # For Sarif output 
+                #For Sarif output 
                 line_number = parser.show_line_for_paths(path_script,constants.HOST_IPC_KW)
                 for line in line_number:
                     result= Result(rule_id='SLIKUBE_03',rule_index= 2, level='error',attachments = [] ,message=Message(text=" Activation of hostIPC"))
@@ -630,7 +630,7 @@ def scanDockerSock(path_script ):
             if (constants.DOCKERSOCK_PATH_KW in all_values):
                 cnt += 1
                 docker_sock_path = parser.keyMiner(yaml_di, constants.DOCKERSOCK_PATH_KW)
-                # The last element of the http_in_spec is the value so the second last element is a . so third last element of the docker_sock_path is the key
+                #The last element of the http_in_spec is the value so the second last element is a . so third last element of the docker_sock_path is the key
 
                 line_number = parser.show_line_for_paths(path_script,docker_sock_path[-2])
                 for line in line_number:
@@ -652,9 +652,9 @@ def runScanner(dir2scan):
         if(parser.checkIfWeirdYAML ( yml_  )  == False): 
             print ("\n\n--------------- FILE --------------\n\t-->",yml_)
             if( ( parser.checkIfValidK8SYaml( yml_ ) ) or (  parser.checkIfValidHelm( yml_ ) ) ) and parser.checkParseError( yml_) :
-                # print (" \n\n--------------- FILE RUNNING NOW---------------")
-                # print (yml_)
-                # print("---------------############################### ------\n\n\n")
+                #print (" \n\n--------------- FILE RUNNING NOW---------------")
+                #print (yml_)
+                #print("---------------############################### ------\n\n\n")
                 helm_flag             = parser.checkIfValidHelm(yml_)
                 k8s_flag              = parser.checkIfValidK8SYaml(yml_)
                 if (helm_flag):
@@ -719,7 +719,7 @@ def runScanner(dir2scan):
                 
                 print(" scan for cap sys module ")
                 cap_module_dic        = scanForCAPMODULE( yml_ )
-                # need the flags to differentiate legitimate HELM and K8S flags 
+                #need the flags to differentiate legitimate HELM and K8S flags 
                 
                 print (" \n\n---------------END FILE RUNNING--------------")
                 print(constants.SIMPLE_DASH_CHAR )
@@ -727,12 +727,12 @@ def runScanner(dir2scan):
                 #print(yml_)
                 
                                       
-                # sarif_json = to_json(sarif_log)
-                # print(sarif_json)
-                # #Write the JSON string to a file
-                # sarif_file = yml_.split('\\')[-1].split('.')[0]+'.sarif'
-                # with open(sarif_file, "w") as f:
-                #     f.write(sarif_json)
+                #sarif_json = to_json(sarif_log)
+                #print(sarif_json)
+                ##Write the JSON string to a file
+                #sarif_file = yml_.split('\\')[-1].split('.')[0]+'.sarif'
+                #with open(sarif_file, "w") as f:
+                #f.write(sarif_json)
 
                 all_content.append( ( dir2scan, yml_, within_secret_, templ_secret_, valid_taint_secr, valid_taint_privi, http_dict, absentSecuContextDict, defaultNameSpaceDict, absentResourceDict, rollingUpdateDict, absentNetPolicyDic, pid_dic, ipc_dic, dockersock_dic, host_net_dic, cap_sys_dic, host_alias_dic, allow_privi_dic, unconfied_seccomp_dict, cap_module_dic, k8s_flag, helm_flag ) )
             else:
@@ -765,7 +765,7 @@ def scanForHostNetwork(path_script ):
         if (constants.SPEC_KW in key_list ) and ( constants.HOST_NET_KW in key_list ) :
             vals_for_net = [] 
             parser.getValsFromKey(yaml_di, constants.HOST_NET_KW, vals_for_net)
-            # print(vals_for_net)
+            #print(vals_for_net)
             vals_for_net = [str(z_) for z_ in vals_for_net if isinstance( z_,  bool) ]
             vals_for_net = [z_.lower() for z_ in vals_for_net]
             if constants.TRUE_LOWER_KW in vals_for_net: 
@@ -799,8 +799,8 @@ def scanForCAPSYS(path_script ):
                 cnt += 1
                 capsys_key = parser.keyMiner(yaml_di, constants.CAPSYS_ADMIN_STRING)
                 #print(capsys_key)
-                # ['spec.YAML.DOC.2', 'template', 'spec', 'containers', '0', 'securityContext', 'capabilities', 'add', '1', 'CAP_SYS_ADMIN'] --> [-3]
-                # Line number of the line where the key was found for CAPSYS_ADMIN  to provide  SARIF output
+                #['spec.YAML.DOC.2', 'template', 'spec', 'containers', '0', 'securityContext', 'capabilities', 'add', '1', 'CAP_SYS_ADMIN'] --> [-3]
+                #Line number of the line where the key was found for CAPSYS_ADMIN  to provide  SARIF output
                 line_number = parser.show_line_for_paths(path_script,capsys_key[-3])
                 for line in line_number:
                     result= Result(rule_id='SLIKUBE_06',rule_index= 5, level='error',attachments = [] ,message=Message(text=" Capability Misuse"))
@@ -830,7 +830,7 @@ def scanForCAPMODULE(path_script ):
                 capsys_key = parser.keyMiner(yaml_di, constants.CAPSYS_MODULE_STRING)
                 #print(capsys_key)
                 #['spec.YAML.DOC.2', 'template', 'spec', 'containers', '0', 'securityContext', 'capabilities', 'add', '2', 'CAP_SYS_MODULE']
-                # Line number of the line where the key was found for CAPSYS_MODULE to provide  SARIF output
+                #Line number of the line where the key was found for CAPSYS_MODULE to provide  SARIF output
                 line_number = parser.show_line_for_paths(path_script,capsys_key[-3])
                 for line in line_number:
                     result= Result(rule_id='SLIKUBE_06',rule_index= 5, level='error',attachments = [] ,message=Message(text=" Capability Misuse"))
@@ -855,7 +855,7 @@ def scanForHostAliases(path_script ):
         key_list = [ x_[0] for x_ in temp_ls  ]
         if ( constants.HOST_ALIAS_KW in key_list ) :
                 cnt += 1 
-                # Line number of the line where the key was found for CAPSYS_MODULE to provide  SARIF output
+                #Line number of the line where the key was found for CAPSYS_MODULE to provide  SARIF output
                 line_number = parser.show_line_for_paths(path_script,constants.HOST_ALIAS_KW)
                 for line in line_number:
                     result= Result(rule_id='SLIKUBE_UNLISTED_04',rule_index= 14, level='error',attachments = [] ,message=Message(text=" Use of Host Aliases"))
@@ -871,9 +871,9 @@ def scanForHostAliases(path_script ):
 def scanForAllowPrivileges(path_script ):
     dic, lis   = {}, []
     #print(path_script)
-    # with open(path_script, "r") as f:
-    #     for line in f.readlines():
-    #         print(line)
+    #with open(path_script, "r") as f:
+    #for line in f.readlines():
+    #print(line)
     if ( parser.checkIfValidK8SYaml( path_script )  ):
         cnt = 0 
         dict_as_list = parser.loadMultiYAML( path_script )
@@ -917,7 +917,7 @@ def scanForHTTP( path2script ):
         all_vals     = [x_ for x_ in all_vals if isinstance(x_, str) ] 
         #print(all_vals)
         for val_ in all_vals:
-            # if (constants.HTTP_KW in val_ ) and ( (constants.WWW_KW in val_) and (constants.ORG_KW in val_) ):
+            #if (constants.HTTP_KW in val_ ) and ( (constants.WWW_KW in val_) and (constants.ORG_KW in val_) ):
             if (constants.HTTP_KW in val_ ) :
                 key_lis   = []
                 parser.getKeyRecursively(yaml_d, key_lis) 
@@ -927,7 +927,7 @@ def scanForHTTP( path2script ):
                 '''
                 just_keys = [x_[0] for x_ in key_lis] 
                 http_in_spec = parser.keyMiner(yaml_d,val_)
-                # The last element of the http_in_spec is the value so the second last element of the http_in_spec is the key
+                #The last element of the http_in_spec is the value so the second last element of the http_in_spec is the key
                 http_key = http_in_spec[-2]
                 print(" THIS IS HTTP KEY ----> ", http_key)
 
@@ -940,7 +940,7 @@ def scanForHTTP( path2script ):
 
                     line_number = parser.show_line_for_paths(path2script, http_key)
                     for line in line_number:
-                            # print(line)
+                            #print(line)
                             result= Result(rule_id='SLIKUBE_10',rule_index= 9,level='error', attachments= [], message=Message(text="Use of HTTP without TLS"),)
                             location = Location(physical_location=PhysicalLocation(artifact_location=ArtifactLocation(uri=path2script),region = Region(start_line =line)))
                             result.locations = [location] 
@@ -982,7 +982,7 @@ def scanForHTTP( path2script ):
                             run.results.append(result)
                          
     
-    # print(sh_files_configmaps) 
+    #print(sh_files_configmaps) 
     return sh_files_configmaps
 
 def scanForUnconfinedSeccomp(path_script ):
@@ -998,12 +998,12 @@ def scanForUnconfinedSeccomp(path_script ):
         as the output is a list of tuples so, `[(k1, v1), (k2, v2), (k3, v3)]`
         '''
         key_list = [ x_[0] for x_ in temp_ls  ]
-        # print(key_list)
+        #print(key_list)
         if ( all( var in key_list for var in constants.SECCOMP_KW_LIST ) ) :
                 cnt += 1 
                 relevant_values = [] 
                 parser.getValsFromKey(yaml_di, constants.TYPE_KW, relevant_values)
-                # print( relevant_values )
+                #print( relevant_values )
                 if constants.UNCONFIED_KW in relevant_values:
                     line_number = parser.show_line_for_paths(path_script,constants.UNCONFIED_KW)
                     for line in line_number:
