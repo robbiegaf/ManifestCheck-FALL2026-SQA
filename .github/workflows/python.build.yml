@@ -1,0 +1,40 @@
+name: SLI-KUBE quality checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-sqa.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements-sqa.txt
+      - name: Fuzz ten methods and capture forensic events
+        run: |
+          mkdir -p run-logs
+          python fuzz.py --seed 6710 --trials 200 --forensics run-logs/forensics.log 2>&1 | tee run-logs/fuzz.log
+        shell: bash
+      - name: Run the starter parsing tests
+        if: success() || failure()
+        run: |
+          mkdir -p run-logs
+          python -m unittest TEST_PARSING 2>&1 | tee run-logs/tests.log
+        shell: bash
+      - name: Upload execution logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: slikube-sqa-logs
+          path: run-logs/
