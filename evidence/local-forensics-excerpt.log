@@ -1,0 +1,194 @@
+2026-12-01 21:36:19,803Z slikube.forensics call=1 method=scanner.isValidUserName event=start
+2026-12-01 21:36:19,803Z slikube.forensics call=1 method=scanner.isValidUserName event=return result_type=bool
+2026-12-01 21:36:19,803Z slikube.forensics call=2 method=scanner.isValidUserName event=start
+2026-12-01 21:36:19,803Z slikube.forensics call=2 method=scanner.isValidUserName event=return result_type=bool
+2026-12-01 21:36:19,804Z slikube.forensics call=3 method=scanner.isValidPasswordName event=start
+2026-12-01 21:36:19,804Z slikube.forensics call=3 method=scanner.isValidPasswordName event=return result_type=bool
+2026-12-01 21:36:19,804Z slikube.forensics call=4 method=scanner.isValidPasswordName event=start
+2026-12-01 21:36:19,804Z slikube.forensics call=4 method=scanner.isValidPasswordName event=return result_type=bool
+2026-12-01 21:36:19,804Z slikube.forensics call=5 method=scanner.isValidKey event=start
+2026-12-01 21:36:19,804Z slikube.forensics call=5 method=scanner.isValidKey event=return result_type=bool
+2026-12-01 21:36:19,804Z slikube.forensics call=6 method=scanner.isValidKey event=start
+2026-12-01 21:36:19,804Z slikube.forensics call=6 method=scanner.isValidKey event=return result_type=bool
+2026-12-01 21:36:19,804Z slikube.forensics call=7 method=scanner.checkIfValidSecret event=start
+2026-12-01 21:36:19,804Z slikube.forensics call=7 method=scanner.checkIfValidSecret event=return result_type=bool
+2026-12-01 21:36:19,804Z slikube.forensics call=8 method=scanner.checkIfValidSecret event=start
+2026-12-01 21:36:19,804Z slikube.forensics call=8 method=scanner.checkIfValidSecret event=return result_type=bool
+2026-12-01 21:36:19,804Z slikube.forensics call=9 method=scanner.checkIfValidKeyValue event=start
+2026-12-01 21:36:19,804Z slikube.forensics call=9 method=scanner.checkIfValidKeyValue event=return result_type=bool
+2026-12-01 21:36:19,804Z slikube.forensics call=10 method=scanner.checkIfValidKeyValue event=start
+2026-12-01 21:36:19,804Z slikube.forensics call=10 method=scanner.checkIfValidKeyValue event=return result_type=bool
+2026-12-01 21:36:19,804Z slikube.forensics call=11 method=scanner.scanUserName event=start
+2026-12-01 21:36:19,804Z slikube.forensics call=12 method=scanner.isValidUserName event=start
+2026-12-01 21:36:19,804Z slikube.forensics call=12 method=scanner.isValidUserName event=return result_type=bool
+2026-12-01 21:36:19,804Z slikube.forensics call=13 method=scanner.checkIfValidSecret event=start
+2026-12-01 21:36:19,804Z slikube.forensics call=13 method=scanner.checkIfValidSecret event=return result_type=bool
+2026-12-01 21:36:19,804Z slikube.forensics call=14 method=scanner.checkIfValidSecret event=start
+2026-12-01 21:36:19,804Z slikube.forensics call=14 method=scanner.checkIfValidSecret event=return result_type=bool
+2026-12-01 21:36:19,804Z slikube.forensics call=15 method=scanner.checkIfValidSecret event=start
+2026-12-01 21:36:19,804Z slikube.forensics call=15 method=scanner.checkIfValidSecret event=return result_type=bool
+2026-12-01 21:36:19,804Z slikube.forensics call=16 method=scanner.checkIfValidSecret event=start
+2026-12-01 21:36:19,804Z slikube.forensics call=16 method=scanner.checkIfValidSecret event=return result_type=bool
+2026-12-01 21:36:19,804Z slikube.forensics call=17 method=scanner.checkIfValidSecret event=start
+2026-12-01 21:36:19,804Z slikube.forensics call=17 method=scanner.checkIfValidSecret event=return result_type=bool
+2026-12-01 21:36:19,804Z slikube.forensics call=11 method=scanner.scanUserName event=return result_type=list
+2026-12-01 21:36:19,804Z slikube.forensics call=18 method=scanner.scanUserName event=start
+2026-12-01 21:36:19,804Z slikube.forensics call=19 method=scanner.isValidUserName event=start
+2026-12-01 21:36:19,804Z slikube.forensics call=19 method=scanner.isValidUserName event=return result_type=bool
+2026-12-01 21:36:19,804Z slikube.forensics call=18 method=scanner.scanUserName event=return result_type=list
+2026-12-01 21:36:19,805Z slikube.forensics call=20 method=scanner.scanPasswords event=start
+2026-12-01 21:36:19,805Z slikube.forensics call=21 method=scanner.isValidPasswordName event=start
+2026-12-01 21:36:19,805Z slikube.forensics call=21 method=scanner.isValidPasswordName event=return result_type=bool
+2026-12-01 21:36:19,805Z slikube.forensics call=22 method=scanner.checkIfValidSecret event=start
+2026-12-01 21:36:19,805Z slikube.forensics call=22 method=scanner.checkIfValidSecret event=return result_type=bool
+2026-12-01 21:36:19,805Z slikube.forensics call=23 method=scanner.checkIfValidSecret event=start
+2026-12-01 21:36:19,805Z slikube.forensics call=23 method=scanner.checkIfValidSecret event=return result_type=bool
+2026-12-01 21:36:19,805Z slikube.forensics call=24 method=scanner.checkIfValidSecret event=start
+2026-12-01 21:36:19,805Z slikube.forensics call=24 method=scanner.checkIfValidSecret event=return result_type=bool
+2026-12-01 21:36:19,805Z slikube.forensics call=25 method=scanner.checkIfValidSecret event=start
+2026-12-01 21:36:19,805Z slikube.forensics call=25 method=scanner.checkIfValidSecret event=return result_type=bool
+2026-12-01 21:36:19,805Z slikube.forensics call=26 method=scanner.checkIfValidSecret event=start
+2026-12-01 21:36:19,805Z slikube.forensics call=26 method=scanner.checkIfValidSecret event=return result_type=bool
+2026-12-01 21:36:19,805Z slikube.forensics call=20 method=scanner.scanPasswords event=return result_type=list
+2026-12-01 21:36:19,805Z slikube.forensics call=27 method=scanner.scanPasswords event=start
+2026-12-01 21:36:19,805Z slikube.forensics call=28 method=scanner.isValidPasswordName event=start
+2026-12-01 21:36:19,805Z slikube.forensics call=28 method=scanner.isValidPasswordName event=return result_type=bool
+2026-12-01 21:36:19,805Z slikube.forensics call=27 method=scanner.scanPasswords event=return result_type=list
+2026-12-01 21:36:19,805Z slikube.forensics call=29 method=scanner.scanKeys event=start
+2026-12-01 21:36:19,805Z slikube.forensics call=30 method=scanner.isValidKey event=start
+2026-12-01 21:36:19,805Z slikube.forensics call=30 method=scanner.isValidKey event=return result_type=bool
+2026-12-01 21:36:19,805Z slikube.forensics call=31 method=scanner.checkIfValidKeyValue event=start
+2026-12-01 21:36:19,805Z slikube.forensics call=31 method=scanner.checkIfValidKeyValue event=return result_type=bool
+2026-12-01 21:36:19,805Z slikube.forensics call=32 method=scanner.checkIfValidKeyValue event=start
+2026-12-01 21:36:19,805Z slikube.forensics call=32 method=scanner.checkIfValidKeyValue event=return result_type=bool
+2026-12-01 21:36:19,805Z slikube.forensics call=33 method=scanner.checkIfValidKeyValue event=start
+2026-12-01 21:36:19,805Z slikube.forensics call=33 method=scanner.checkIfValidKeyValue event=return result_type=bool
+2026-12-01 21:36:19,805Z slikube.forensics call=34 method=scanner.checkIfValidKeyValue event=start
+2026-12-01 21:36:19,805Z slikube.forensics call=34 method=scanner.checkIfValidKeyValue event=return result_type=bool
+2026-12-01 21:36:19,806Z slikube.forensics call=29 method=scanner.scanKeys event=return result_type=list
+2026-12-01 21:36:19,806Z slikube.forensics call=35 method=scanner.scanKeys event=start
+2026-12-01 21:36:19,806Z slikube.forensics call=36 method=scanner.isValidKey event=start
+2026-12-01 21:36:19,806Z slikube.forensics call=36 method=scanner.isValidKey event=return result_type=bool
+2026-12-01 21:36:19,806Z slikube.forensics call=35 method=scanner.scanKeys event=return result_type=list
+2026-12-01 21:36:19,806Z slikube.forensics call=37 method=scanner.scanForSecrets event=start
+2026-12-01 21:36:19,806Z slikube.forensics call=38 method=parser.getKeyRecursively event=start
+2026-12-01 21:36:19,806Z slikube.forensics call=39 method=parser.getKeyRecursively event=start
+2026-12-01 21:36:19,806Z slikube.forensics call=39 method=parser.getKeyRecursively event=return result_type=NoneType
+2026-12-01 21:36:19,806Z slikube.forensics call=38 method=parser.getKeyRecursively event=return result_type=NoneType
+2026-12-01 21:36:19,806Z slikube.forensics call=40 method=scanner.scanUserName event=start
+2026-12-01 21:36:19,806Z slikube.forensics call=41 method=scanner.isValidUserName event=start
+2026-12-01 21:36:19,806Z slikube.forensics call=41 method=scanner.isValidUserName event=return result_type=bool
+2026-12-01 21:36:19,806Z slikube.forensics call=40 method=scanner.scanUserName event=return result_type=list
+2026-12-01 21:36:19,806Z slikube.forensics call=42 method=scanner.scanPasswords event=start
+2026-12-01 21:36:19,806Z slikube.forensics call=43 method=scanner.isValidPasswordName event=start
+2026-12-01 21:36:19,806Z slikube.forensics call=43 method=scanner.isValidPasswordName event=return result_type=bool
+2026-12-01 21:36:19,806Z slikube.forensics call=42 method=scanner.scanPasswords event=return result_type=list
+2026-12-01 21:36:19,806Z slikube.forensics call=44 method=scanner.scanKeys event=start
+2026-12-01 21:36:19,806Z slikube.forensics call=45 method=scanner.isValidKey event=start
+2026-12-01 21:36:19,806Z slikube.forensics call=45 method=scanner.isValidKey event=return result_type=bool
+2026-12-01 21:36:19,806Z slikube.forensics call=44 method=scanner.scanKeys event=return result_type=list
+2026-12-01 21:36:19,806Z slikube.forensics call=46 method=scanner.scanUserName event=start
+2026-12-01 21:36:19,806Z slikube.forensics call=47 method=scanner.isValidUserName event=start
+2026-12-01 21:36:19,806Z slikube.forensics call=47 method=scanner.isValidUserName event=return result_type=bool
+2026-12-01 21:36:19,806Z slikube.forensics call=46 method=scanner.scanUserName event=return result_type=list
+2026-12-01 21:36:19,806Z slikube.forensics call=48 method=scanner.scanPasswords event=start
+2026-12-01 21:36:19,806Z slikube.forensics call=49 method=scanner.isValidPasswordName event=start
+2026-12-01 21:36:19,806Z slikube.forensics call=49 method=scanner.isValidPasswordName event=return result_type=bool
+2026-12-01 21:36:19,806Z slikube.forensics call=50 method=scanner.checkIfValidSecret event=start
+2026-12-01 21:36:19,806Z slikube.forensics call=50 method=scanner.checkIfValidSecret event=return result_type=bool
+2026-12-01 21:36:19,806Z slikube.forensics call=48 method=scanner.scanPasswords event=return result_type=list
+2026-12-01 21:36:19,806Z slikube.forensics call=51 method=scanner.scanKeys event=start
+2026-12-01 21:36:19,806Z slikube.forensics call=52 method=scanner.isValidKey event=start
+2026-12-01 21:36:19,806Z slikube.forensics call=52 method=scanner.isValidKey event=return result_type=bool
+2026-12-01 21:36:19,806Z slikube.forensics call=51 method=scanner.scanKeys event=return result_type=list
+2026-12-01 21:36:19,806Z slikube.forensics call=53 method=scanner.scanUserName event=start
+2026-12-01 21:36:19,806Z slikube.forensics call=54 method=scanner.isValidUserName event=start
+2026-12-01 21:36:19,806Z slikube.forensics call=54 method=scanner.isValidUserName event=return result_type=bool
+2026-12-01 21:36:19,806Z slikube.forensics call=53 method=scanner.scanUserName event=return result_type=list
+2026-12-01 21:36:19,806Z slikube.forensics call=55 method=scanner.scanPasswords event=start
+2026-12-01 21:36:19,806Z slikube.forensics call=56 method=scanner.isValidPasswordName event=start
+2026-12-01 21:36:19,806Z slikube.forensics call=56 method=scanner.isValidPasswordName event=return result_type=bool
+2026-12-01 21:36:19,806Z slikube.forensics call=55 method=scanner.scanPasswords event=return result_type=list
+2026-12-01 21:36:19,806Z slikube.forensics call=57 method=scanner.scanKeys event=start
+2026-12-01 21:36:19,806Z slikube.forensics call=58 method=scanner.isValidKey event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=58 method=scanner.isValidKey event=return result_type=bool
+2026-12-01 21:36:19,807Z slikube.forensics call=59 method=scanner.checkIfValidKeyValue event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=59 method=scanner.checkIfValidKeyValue event=return result_type=bool
+2026-12-01 21:36:19,807Z slikube.forensics call=57 method=scanner.scanKeys event=return result_type=list
+2026-12-01 21:36:19,807Z slikube.forensics call=60 method=scanner.scanUserName event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=61 method=scanner.isValidUserName event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=61 method=scanner.isValidUserName event=return result_type=bool
+2026-12-01 21:36:19,807Z slikube.forensics call=62 method=scanner.checkIfValidSecret event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=62 method=scanner.checkIfValidSecret event=return result_type=bool
+2026-12-01 21:36:19,807Z slikube.forensics call=60 method=scanner.scanUserName event=return result_type=list
+2026-12-01 21:36:19,807Z slikube.forensics call=63 method=scanner.scanPasswords event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=64 method=scanner.isValidPasswordName event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=64 method=scanner.isValidPasswordName event=return result_type=bool
+2026-12-01 21:36:19,807Z slikube.forensics call=63 method=scanner.scanPasswords event=return result_type=list
+2026-12-01 21:36:19,807Z slikube.forensics call=65 method=scanner.scanKeys event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=66 method=scanner.isValidKey event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=66 method=scanner.isValidKey event=return result_type=bool
+2026-12-01 21:36:19,807Z slikube.forensics call=65 method=scanner.scanKeys event=return result_type=list
+2026-12-01 21:36:19,807Z slikube.forensics call=67 method=scanner.scanUserName event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=68 method=scanner.isValidUserName event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=68 method=scanner.isValidUserName event=return result_type=bool
+2026-12-01 21:36:19,807Z slikube.forensics call=67 method=scanner.scanUserName event=return result_type=list
+2026-12-01 21:36:19,807Z slikube.forensics call=69 method=scanner.scanPasswords event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=70 method=scanner.isValidPasswordName event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=70 method=scanner.isValidPasswordName event=return result_type=bool
+2026-12-01 21:36:19,807Z slikube.forensics call=69 method=scanner.scanPasswords event=return result_type=list
+2026-12-01 21:36:19,807Z slikube.forensics call=71 method=scanner.scanKeys event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=72 method=scanner.isValidKey event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=72 method=scanner.isValidKey event=return result_type=bool
+2026-12-01 21:36:19,807Z slikube.forensics call=71 method=scanner.scanKeys event=return result_type=list
+2026-12-01 21:36:19,807Z slikube.forensics call=37 method=scanner.scanForSecrets event=return result_type=dict
+2026-12-01 21:36:19,807Z slikube.forensics call=73 method=scanner.scanForSecrets event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=74 method=parser.getKeyRecursively event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=75 method=parser.getKeyRecursively event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=75 method=parser.getKeyRecursively event=return result_type=NoneType
+2026-12-01 21:36:19,807Z slikube.forensics call=74 method=parser.getKeyRecursively event=return result_type=NoneType
+2026-12-01 21:36:19,807Z slikube.forensics call=76 method=scanner.scanUserName event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=77 method=scanner.isValidUserName event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=77 method=scanner.isValidUserName event=return result_type=bool
+2026-12-01 21:36:19,807Z slikube.forensics call=76 method=scanner.scanUserName event=return result_type=list
+2026-12-01 21:36:19,807Z slikube.forensics call=78 method=scanner.scanPasswords event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=79 method=scanner.isValidPasswordName event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=79 method=scanner.isValidPasswordName event=return result_type=bool
+2026-12-01 21:36:19,807Z slikube.forensics call=78 method=scanner.scanPasswords event=return result_type=list
+2026-12-01 21:36:19,807Z slikube.forensics call=80 method=scanner.scanKeys event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=81 method=scanner.isValidKey event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=81 method=scanner.isValidKey event=return result_type=bool
+2026-12-01 21:36:19,807Z slikube.forensics call=80 method=scanner.scanKeys event=return result_type=list
+2026-12-01 21:36:19,807Z slikube.forensics call=82 method=scanner.scanUserName event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=83 method=scanner.isValidUserName event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=83 method=scanner.isValidUserName event=return result_type=bool
+2026-12-01 21:36:19,807Z slikube.forensics call=82 method=scanner.scanUserName event=return result_type=list
+2026-12-01 21:36:19,807Z slikube.forensics call=84 method=scanner.scanPasswords event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=85 method=scanner.isValidPasswordName event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=85 method=scanner.isValidPasswordName event=return result_type=bool
+2026-12-01 21:36:19,807Z slikube.forensics call=84 method=scanner.scanPasswords event=return result_type=list
+2026-12-01 21:36:19,807Z slikube.forensics call=86 method=scanner.scanKeys event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=87 method=scanner.isValidKey event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=87 method=scanner.isValidKey event=return result_type=bool
+2026-12-01 21:36:19,807Z slikube.forensics call=86 method=scanner.scanKeys event=return result_type=list
+2026-12-01 21:36:19,807Z slikube.forensics call=88 method=scanner.scanUserName event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=89 method=scanner.isValidUserName event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=89 method=scanner.isValidUserName event=return result_type=bool
+2026-12-01 21:36:19,807Z slikube.forensics call=90 method=scanner.checkIfValidSecret event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=90 method=scanner.checkIfValidSecret event=return result_type=bool
+2026-12-01 21:36:19,807Z slikube.forensics call=88 method=scanner.scanUserName event=return result_type=list
+2026-12-01 21:36:19,807Z slikube.forensics call=91 method=scanner.scanPasswords event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=92 method=scanner.isValidPasswordName event=start
+2026-12-01 21:36:19,807Z slikube.forensics call=92 method=scanner.isValidPasswordName event=return result_type=bool
+2026-12-01 21:36:19,807Z slikube.forensics call=91 method=scanner.scanPasswords event=return result_type=list
+2026-12-01 21:36:19,807Z slikube.forensics call=93 method=scanner.scanKeys event=start
+2026-12-01 21:36:19,809Z slikube.forensics call=94 method=scanner.isValidKey event=start
+2026-12-01 21:36:19,809Z slikube.forensics call=94 method=scanner.isValidKey event=return result_type=bool
+2026-12-01 21:36:19,809Z slikube.forensics call=93 method=scanner.scanKeys event=return result_type=list
+2026-12-01 21:36:19,809Z slikube.forensics call=73 method=scanner.scanForSecrets event=return result_type=dict
+2026-12-01 21:36:19,809Z slikube.forensics call=95 method=parser.getKeyRecursively event=start
+2026-12-01 21:36:19,809Z slikube.forensics call=96 method=parser.getKeyRecursively event=start
+2026-12-01 21:36:19,809Z slikube.forensics call=96 method=parser.getKeyRecursively event=return result_type=NoneType
+2026-12-01 21:36:19,809Z slikube.forensics call=97 method=parser.getKeyRecursively event=start
+2026-12-01 21:36:19,809Z slikube.forensics call=97 method=parser.getKeyRecursively event=return result_type=NoneType
+2026-12-01 21:36:19,809Z slikube.forensics call=95 method=parser.getKeyRecursively event=return result_type=NoneType
